@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Portfolio Website </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="personal.css">
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#home">Chester James O. Mercurio</a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home">
+    <div>
+      <h1>Personal Portfolio</h1>
+      <p class="lead"> Hello, I am Chester a student in urdaneta city university taking bachelor of science in information technology with a dream that someday I will
+         be able financially stable and to be able provide for my family.</p>
+      <div class="btns">
+        <a class="btn primary" href="#gallery">See my work</a>
+        <a class="btn" href="#about">About me</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span>
+        <img src="profile.jpg" alt="My Profile">
+    </span>
+</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <div>
+      <p>I'm Chester a kid who plays a lot of games and dreamt that when I grow I will be able to buy whatever I want, and to help my family.
+         And taking bachelor of science in Technology will be able to help me achieve that if I work hard to learn it.</p>
+      <p>I became interested in this course because I took ICT when I was in Senior High School and it was always a fun experience when
+         I able to finish a coding assignments and seeing the outcoem of my hardwork.</p>
+      <ul class="facts">
+        <li><b>Skills</b><span>Work well with people, Hardworking, Work under pressure</span></li>
+        <li><b>Experience</b><span>Created A normal website for my activity in github.</span></li>
+        <li><b>Contact</b><span><a href="https://www.facebook.com/chesterjames.mercurio">Facebook</a> | <a href="https://www.instagram.com/chisturpo/">
+          Instagram</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gallery-head">
+      <h2>Gallery</h2>
+      <p>This is some of the work that I've done after Senior High School.</p>
+    </div>
+
+    <div class="grid">
+      <figure class="tile wide tall">
+     <img src="Resume.jpg" alt="My Resume">
+     <figcaption>Resume</figcaption>
+      </figure>
+
+      <figure class="tile">
+        <img src="Mi Amor.jpg" alt="Valentine's Code for my Girlfriend">
+        <figcaption>Valentine's Code for my Girlfriend</figcaption>
+      </figure>
+
+       <figure class="tile">
+        <img src="tagaytay.jpg" alt="Tagaytay City">
+        <figcaption>Tagaytay City</figcaption>
+      </figure>
+
+       <figure class="tile">
+        <img src="Crim.jpg" alt="3rd Placer in pasa masid">
+        <figcaption>3rd Placer in pasa masid</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Chester James O. Mercurio</span>
+  <a href="https://github.com/chestah23">Github.com</a>
+</footer>
+
+<script>
+document.querySelectorAll('nav ul a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (!target) return;
+
+        // Smooth scrolling
+        target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+
+        // Remove previous active links
+        document.querySelectorAll('nav ul a').forEach(a => {
+            a.classList.remove('active-link');
+        });
+
+        // Highlight clicked link
+        this.classList.add('active-link');
+
+        // Restart section animation
+        target.classList.remove('section-animate');
+        void target.offsetWidth;
+        target.classList.add('section-animate');
+    });
+});
+</script>
+</body>
+</html> 
